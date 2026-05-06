@@ -1,0 +1,24 @@
+Master
+
+cd backend
+python -m uvicorn master.main:app --port 8000
+
+Data Node 1
+cd backend
+$env:PORT="8001"; $env:NODE_ID="node-1"; python -m uvicorn data_node.main:app --port 8001
+
+Data Node 2
+cd backend
+$env:PORT="8002"; $env:NODE_ID="node-2"; python -m uvicorn data_node.main:app --port 8002
+
+Data Node 3
+cd backend
+$env:PORT="8003"; $env:NODE_ID="node-3"; python -m uvicorn data_node.main:app --port 8003
+
+Gateway
+cd backend
+python -m uvicorn gateway.main:app --port 3000
+
+Frontend
+cd frontend
+npm run dev
